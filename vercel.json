@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/sync/:path*", "destination": "/api/index?__mirroPath=/sync/:path*" },
+    { "source": "/api/:path*", "destination": "/api/index?__mirroPath=/api/:path*" }
+  ]
+}
