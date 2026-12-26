@@ -3,8 +3,39 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {"node":"22.x"},
-  "scripts": {"dev":"concurrently -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"", "dev:api":"tsx server/index.ts", "dev:web":"vite --host 0.0.0.0", "build":"tsc -b && vite build", "start":"tsx server/index.ts", "check":"tsc --noEmit"},
-  "dependencies": {"cors":"^2.8.5","express":"^4.21.2","lucide-react":"^0.468.0","nanoid":"^5.0.9","react":"^18.3.1","react-dom":"^18.3.1","ws":"^8.18.0","yjs":"^13.6.21"},
-  "devDependencies": {"@vitejs/plugin-react":"^4.3.4","@types/cors":"^2.8.17","@types/express":"^5.0.0","@types/node":"^22.10.2","@types/react":"^18.3.18","@types/react-dom":"^18.3.5","@types/ws":"^8.5.13","concurrently":"^9.1.2","tsx":"^4.19.2","typescript":"^5.7.2","vite":"^6.0.5"}
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx server/index.ts",
+    "dev:web": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "start": "tsx server/index.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "lucide-react": "^0.468.0",
+    "nanoid": "^5.0.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.18.0",
+    "yjs": "^13.6.21"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/ws": "^8.5.13",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
 }

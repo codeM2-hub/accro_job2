@@ -47,6 +47,14 @@ ENABLE_EVAL=1 npm start
 
 `POST /api/eval/session` returns `board_id` and owner, editor, commenter, and viewer bearer tokens. Use the token in `Authorization: Bearer <token>` for `/api/boards/{board_id}/objects`. REST object writes update the same Yjs document used by the canvas, so connected clients receive them through realtime sync.
 
+## Live deployment
+
+- **Frontend:** <https://mirro-canvas.vercel.app>
+- **Backend health:** <https://mirro-canvas.vercel.app/api/health>
+- **Repository:** <https://github.com/codeM2-hub/accro_job2>
+
+The Vercel deployment uses Neon for durable account metadata and Yjs update storage. Evaluation hooks are enabled in production with `ENABLE_EVAL=1`.
+
 ## Architecture
 
 - **Web client:** React and Vite
@@ -55,8 +63,8 @@ ENABLE_EVAL=1 npm start
 - **Local persistence:** snapshots plus an append-only update log, compacted into snapshots every 80 updates
 - **AI worker:** asynchronous jobs add ordinary board objects through the shared document, making their results collaborative and undoable
 
-## Deployment status and limits
+## Deployment limits
 
-The repository includes Vercel configuration and a serverless API entry point. A public Vercel deployment still needs durable shared storage configured for accounts, board metadata, and Yjs updates. The local file store is not durable across serverless cold starts or shared across function instances. Realtime fanout across multiple instances also needs a shared pub/sub service. Comments and version history are currently held in process memory.
+The Vercel API stores account and board metadata, plus Yjs snapshots and update logs, in Neon. Local runs use the `DATA_DIR` file store. Realtime fanout across multiple instances still needs a shared pub/sub service. Comments and version history are currently held in process memory.
 
 The current diagram and summary actions are local heuristics rather than calls to an external AI model. They work without an API key.
